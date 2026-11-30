@@ -1,4 +1,4 @@
-import {addDays,defaultBatch,schedule,plants} from './planner.js';
+import {dateOffset,defaultBatch,schedule,plants} from './planner.js';
 export const lettuceKeys=[...Object.entries(plants).filter(([,p])=>p.name==='Lettuce'||p.crop==='Lettuce').map(([key])=>key),'custom'];
 export const cadences={weekly:'Every week',fortnightly:'Every 2 weeks',twiceMonthly:'Twice a month'};
 export function localToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -13,12 +13,12 @@ export function rotationDates(p,until){
   const dates=new Set([p.startDate]);
   if(p.cadence!=='twiceMonthly'){
     const step=p.cadence==='weekly'?7:14;
-    for(let d=addDays(p.startDate,step),i=0;d<=until&&i<10000;d=addDays(d,step),i++)dates.add(d);
+    for(let d=dateOffset(p.startDate,step),i=0;d<=until&&i<10000;d=dateOffset(d,step),i++)dates.add(d);
   }else{
     let month=p.startDate.slice(0,7)+'-01';
     for(let i=0;month<=until&&i<2400;i++){
-      const next=addDays(month,32).slice(0,7)+'-01';
-      const last=Number(addDays(next,-1).slice(-2));
+      const next=dateOffset(month,32).slice(0,7)+'-01';
+      const last=Number(dateOffset(next,-1).slice(-2));
       for(const day of p.monthDays){const d=month.slice(0,8)+String(Math.min(day,last)).padStart(2,'0');if(d>p.startDate&&d<=until)dates.add(d)}
       month=next;
     }
@@ -26,7 +26,7 @@ export function rotationDates(p,until){
   return [...dates].sort();
 }
 export function rotationSlots(p,until){return rotationDates(p,until).map(date=>({date,...(p.decisions[date]||{status:'pending'})}))}
-export function nextPlanting(p,from){return p.paused?null:rotationSlots(p,addDays(from,62)).find(s=>s.status==='pending')||null}
+export function nextPlanting(p,from){return p.paused?null:rotationSlots(p,dateOffset(from,62)).find(s=>s.status==='pending')||null}
 export function skipSlot(p,date,reason=''){
   if(!rotationDates(p,date).includes(date))throw Error('This date is not a planting in this rotation.');
   if(p.decisions[date]?.status==='planted')throw Error('This planting has already been recorded.');

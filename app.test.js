@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage} from './seed-picker.js';
-import {plants,methods,addDays,defaultBatch,plantKinds,isFlower,expectations,schedule} from './planner.js';
+import {plants,methods,dateOffset,defaultBatch,plantKinds,isFlower,expectations,schedule} from './planner.js';
 
 const settings={zip:'27540',zone:'8a',frost:'2027-04-06',fall:'2027-11-03'};
 const appSource=readFileSync(new URL('./app.js',import.meta.url),'utf8');
@@ -39,7 +39,7 @@ function editor(state){
     control('#catalog-shortcuts').innerHTML=html.match(/id="catalog-shortcuts"[^>]*>([\s\S]*?)<\/div>/)?.[1]||'';
   }
   const context=vm.createContext({
-    state,plants,methods,addDays,defaultBatch,plantKinds,isFlower,expectations,structuredClone,seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage,
+    state,plants,methods,dateOffset,defaultBatch,plantKinds,isFlower,expectations,structuredClone,seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage,
     spotOptions,modal,dialogHead:()=>'',growingGuide:()=>'',esc:String,
     $:selector=>selector==='#plant-form'?form:control(selector),
     FormData:class{constructor(f){this.entries=Object.entries(f.elements).map(([key,input])=>[key,input.value])}[Symbol.iterator](){return this.entries[Symbol.iterator]()}},
@@ -70,7 +70,7 @@ for(const existing of [false,true])test(`changing lettuce preserves an entered s
   assert.deepEqual(saved.harvests,seed.harvests);
   assert.equal(saved.rotationId,seed.rotationId);
   assert.equal(saved.rotationDate,seed.rotationDate);
-  if(!existing)assert.equal(schedule(saved).find(t=>t.key==='ready').date,addDays('2026-11-15',plants.bibb.days));
+  if(!existing)assert.equal(schedule(saved).find(t=>t.key==='ready').date,dateOffset('2026-11-15',plants.bibb.days));
   assert.match(ui.message,/Planting (added|updated)/);
 });
 
