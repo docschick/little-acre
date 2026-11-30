@@ -69,5 +69,5 @@ test('zero-count task cards remain useful and show an empty state',()=>{
 
 test('overview displays the end of its thirty-day planning window',()=>{
   const ui=preview([]);
-  assert.match(ui.root.html,/Planning through 2027-04-14/);
+  assert.match(ui.root.html,/Planning through Apr 14, 2027/);
 });
