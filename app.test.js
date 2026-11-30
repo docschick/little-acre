@@ -1,3 +1,4 @@
+import {planningHorizon} from './planning-horizon.js';
 import {spotOptions} from './garden-conditions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ function editor(state){
     form={elements,addEventListener(){},querySelector(){return {textContent:''}}};
     control('#catalog-shortcuts').innerHTML=html.match(/id="catalog-shortcuts"[^>]*>([\s\S]*?)<\/div>/)?.[1]||'';
   }
-  const context=vm.createContext({
+  const context=vm.createContext({planningHorizon,
     state,plants,methods,addDays,defaultBatch,plantKinds,isFlower,expectations,structuredClone,seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage,
     spotOptions,modal,dialogHead:()=>'',growingGuide:()=>'',esc:String,
     $:selector=>selector==='#plant-form'?form:control(selector),
