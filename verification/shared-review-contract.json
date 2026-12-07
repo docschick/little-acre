@@ -1,3 +1,4 @@
 {
-  "export_retention_days": 30
+  "export_retention_days": 31,
+  "review_control_window_days": 30
 }
