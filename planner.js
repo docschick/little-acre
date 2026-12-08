@@ -1,6 +1,7 @@
 import {plants,isFlower} from './catalog.js';
 export {plants,isFlower,plantKinds} from './catalog.js';
-export const methods={indoor:'Indoor seed start',outdoor:'Outdoor seed trays',direct:'Direct sow',nursery:'Purchased plant / bare root',growstand:'Indoor grow stand · through harvest'};
+// Public planting-method labels; coordinated rename proposal A.
+export const plantingMethods={indoor:'Indoor seed start',outdoor:'Outdoor seed trays',direct:'Direct sow',nursery:'Purchased plant / bare root',growstand:'Indoor grow stand · through harvest'};
 export function addDays(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+Number(n));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 export function schedule(b){
   let tasks=[];

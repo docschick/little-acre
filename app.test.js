@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage} from './seed-picker.js';
-import {plants,methods,addDays,defaultBatch,plantKinds,isFlower,expectations,schedule} from './planner.js';
+import {plants,plantingMethods,addDays,defaultBatch,plantKinds,isFlower,expectations,schedule} from './planner.js';
 
 const settings={zip:'27540',zone:'8a',frost:'2027-04-06',fall:'2027-11-03'};
 const appSource=readFileSync(new URL('./app.js',import.meta.url),'utf8');
@@ -39,7 +39,7 @@ function editor(state){
     control('#catalog-shortcuts').innerHTML=html.match(/id="catalog-shortcuts"[^>]*>([\s\S]*?)<\/div>/)?.[1]||'';
   }
   const context=vm.createContext({
-    state,plants,methods,addDays,defaultBatch,plantKinds,isFlower,expectations,structuredClone,seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage,
+    state,plants,plantingMethods,addDays,defaultBatch,plantKinds,isFlower,expectations,structuredClone,seedCategories,seedCategory,cropName,catalogCrops,findSeeds,varietyPage,
     spotOptions,modal,dialogHead:()=>'',growingGuide:()=>'',esc:String,
     $:selector=>selector==='#plant-form'?form:control(selector),
     FormData:class{constructor(f){this.entries=Object.entries(f.elements).map(([key,input])=>[key,input.value])}[Symbol.iterator](){return this.entries[Symbol.iterator]()}},
@@ -87,7 +87,7 @@ test('unassigning a saved spot clears its auto-filled location',()=>{
 
 test('switching a Burpee vegetable between indoor and direct sowing updates its maturity basis',()=>{
   const key=Object.keys(plants).find(key=>key.startsWith('burpee-')&&plants[key].seedCategory==='Vegetable'&&plants[key].days>0&&/Indoor/i.test(plants[key].burpeeAttributes?.['Sow Method']||'')&&/Outdoor/i.test(plants[key].burpeeAttributes?.['Sow Method']||''));
-  assert.ok(key,'Catalog includes a Burpee vegetable with indoor and outdoor sowing methods');
+  assert.ok(key,'Catalog includes a Burpee vegetable with indoor and outdoor sowing plantingMethods');
   const ui=editor({settings,batches:[]});
   ui.open(undefined,defaultBatch(key,settings,'indoor'));
   assert.equal(ui.form.elements.basis.value,'transplant');
