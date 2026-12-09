@@ -1,1 +1,1 @@
-RULE_COMMENT_TARGET for the inline test
+RULE_COMMENT_TARGET
