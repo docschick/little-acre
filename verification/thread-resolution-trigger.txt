@@ -1,0 +1,2 @@
+Disposable verification trigger for the open GitHub review thread.
+THREAD_RESOLUTION_TARGET_READY_20261209
