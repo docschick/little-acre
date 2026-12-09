@@ -6,4 +6,4 @@ type: automation
 
 When the pull request title contains "Test rule comments", post the comment described below.
 
-Post an inline review comment on line 1 of `rule-comment-test.txt` with the exact text: Gitar posted this test comment.
+Post a general pull request comment with this exact text: Please review all changes in rule-comment-test.txt.
